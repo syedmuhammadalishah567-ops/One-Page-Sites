@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My IT Center — Managed Infrastructure &amp; Network Support</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0A0D12;
+    --bg-raised:#10141C;
+    --bg-raised-2:#151A24;
+    --ink:#E9ECF2;
+    --ink-dim:#8C97A8;
+    --ink-faint:#5C6675;
+    --blue:#4C86FF;
+    --blue-dim:#2A4A8C;
+    --teal:#57D9C4;
+    --line:rgba(233,236,242,0.10);
+    --line-strong:rgba(233,236,242,0.18);
+    --radius:2px;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  html{scroll-behavior:smooth;}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', -apple-system, sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:600;
+    line-height:1.08;
+    letter-spacing:-0.01em;
+  }
+
+  a{color:inherit; text-decoration:none;}
+
+  img{display:block; max-width:100%; height:auto;}
+
+  .mono{
+    font-family:'IBM Plex Mono', monospace;
+    letter-spacing:0.01em;
+  }
+
+  .wrap{
+    max-width:1240px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  /* ================= HEADER ================= */
+
+  header{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:100;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:22px 32px;
+    background:linear-gradient(to bottom, rgba(10,13,18,0.85), rgba(10,13,18,0));
+    transition:background 0.3s ease, border-color 0.3s ease, padding 0.3s ease;
+    border-bottom:1px solid transparent;
+  }
+
+  header.scrolled{
+    background:rgba(10,13,18,0.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+    padding:16px 32px;
+  }
+
+  .logo{
+    display:flex;
+    align-items:baseline;
+    gap:8px;
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:600;
+    font-size:19px;
+    color:var(--ink);
+  }
+
+  .logo .dot{
+    width:7px; height:7px;
+    border-radius:50%;
+    background:var(--teal);
+    display:inline-block;
+    box-shadow:0 0 8px 1px rgba(87,217,196,0.6);
+    animation:pulse 2.6s ease-in-out infinite;
+  }
+
+  @keyframes pulse{
+    0%,100%{opacity:1;}
+    50%{opacity:0.4;}
+  }
+
+  nav{display:flex; align-items:center; gap:36px;}
+
+  nav a{
+    font-size:14px;
+    color:var(--ink-dim);
+    transition:color 0.2s ease;
+    position:relative;
+  }
+  nav a:hover{color:var(--ink);}
+
+  .nav-cta{
+    border:1px solid var(--line-strong);
+    padding:9px 18px;
+    font-size:13.5px;
+    color:var(--ink) !important;
+    transition:border-color 0.2s ease, background 0.2s ease;
+  }
+  .nav-cta:hover{border-color:var(--blue); background:rgba(76,134,255,0.08);}
+
+  .nav-toggle{
+    display:none;
+    flex-direction:column;
+    gap:5px;
+    background:none;
+    border:none;
+    cursor:pointer;
+    padding:4px;
+  }
+  .nav-toggle span{
+    width:22px; height:1.5px; background:var(--ink);
+  }
+
+  /* ================= HERO ================= */
+
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:grid;
+    grid-template-columns:minmax(340px, 44%) 1fr;
+    align-items:stretch;
+  }
+
+  .hero-text{
+    position:relative;
+    z-index:2;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:120px 56px 80px 32px;
+    max-width:640px;
+  }
+
+  .hero-eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    color:var(--teal);
+    margin-bottom:22px;
+    opacity:0;
+    animation:riseIn 0.7s ease forwards;
+    animation-delay:0.1s;
+  }
+
+  .hero h1{
+    font-size:clamp(34px, 4.4vw, 56px);
+    color:var(--ink);
+    margin-bottom:24px;
+    opacity:0;
+    animation:riseIn 0.8s ease forwards;
+    animation-delay:0.22s;
+  }
+
+  .hero p{
+    font-size:17px;
+    color:var(--ink-dim);
+    max-width:460px;
+    margin-bottom:36px;
+    opacity:0;
+    animation:riseIn 0.8s ease forwards;
+    animation-delay:0.38s;
+  }
+
+  .hero-actions{
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+    opacity:0;
+    animation:riseIn 0.8s ease forwards;
+    animation-delay:0.5s;
+  }
+
+  @keyframes riseIn{
+    from{opacity:0; transform:translateY(16px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:14px 26px;
+    font-size:14.5px;
+    font-weight:500;
+    border-radius:var(--radius);
+    transition:transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    cursor:pointer;
+    border:1px solid transparent;
+  }
+
+  .btn-primary{
+    background:var(--blue);
+    color:#0A0D12;
+  }
+  .btn-primary:hover{background:#6E9EFF; transform:translateY(-1px);}
+
+  .btn-ghost{
+    border-color:var(--line-strong);
+    color:var(--ink);
+  }
+  .btn-ghost:hover{border-color:var(--ink-dim);}
+
+  .hero-media{
+    position:relative;
+    overflow:hidden;
+  }
+
+  .hero-media img{
+    width:100%; height:100%;
+    object-fit:cover;
+    filter:saturate(1.05);
+    animation:wipeIn 1.3s cubic-bezier(.65,0,.35,1) forwards;
+  }
+
+  @keyframes wipeIn{
+    from{clip-path:inset(0 0 0 100%);}
+    to{clip-path:inset(0 0 0 0%);}
+  }
+
+  .hero-media::before{
+    content:"";
+    position:absolute; inset:0;
+    background:linear-gradient(90deg, var(--bg) 0%, rgba(10,13,18,0.55) 18%, rgba(10,13,18,0) 46%),
+               linear-gradient(0deg, rgba(10,13,18,0.5), rgba(10,13,18,0) 40%);
+    z-index:1;
+  }
+
+  .hero-tag{
+    position:absolute;
+    bottom:36px;
+    right:36px;
+    z-index:2;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    color:rgba(233,236,242,0.75);
+    background:rgba(10,13,18,0.55);
+    border:1px solid rgba(233,236,242,0.18);
+    padding:7px 12px;
+    backdrop-filter:blur(4px);
+  }
+
+  .scroll-cue{
+    position:absolute;
+    left:32px;
+    bottom:34px;
+    z-index:2;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--ink-faint);
+  }
+  .scroll-cue .line{
+    width:26px; height:1px;
+    background:var(--ink-faint);
+  }
+
+  /* ================= READOUT STRIP ================= */
+
+  .readout{
+    background:var(--bg-raised);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+
+  .readout-row{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+  }
+
+  .readout-item{
+    padding:30px 32px;
+    border-left:1px solid var(--line);
+  }
+  .readout-item:first-child{border-left:none;}
+
+  .readout-value{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:30px;
+    font-weight:600;
+    color:var(--ink);
+    display:flex;
+    align-items:baseline;
+    gap:6px;
+  }
+  .readout-value span{
+    font-size:14px;
+    color:var(--teal);
+    font-family:'IBM Plex Mono', monospace;
+    font-weight:400;
+  }
+
+  .readout-label{
+    margin-top:6px;
+    font-size:13px;
+    color:var(--ink-dim);
+  }
+
+  /* ================= SECTION HEADERS ================= */
+
+  section{
+    padding:110px 0;
+  }
+
+  .section-head{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    align-items:end;
+    margin-bottom:64px;
+  }
+
+  .section-head h2{
+    font-size:clamp(28px, 3vw, 40px);
+    color:var(--ink);
+    max-width:460px;
+  }
+
+  .section-head .desc{
+    font-size:15.5px;
+    color:var(--ink-dim);
+    max-width:400px;
+    justify-self:end;
+    text-align:left;
+  }
+
+  /* ================= SERVICES ================= */
+
+  .services{
+    background:var(--bg);
+  }
+
+  .service-row{
+    display:grid;
+    grid-template-columns:64px 1fr 260px;
+    gap:32px;
+    align-items:center;
+    padding:34px 0;
+    border-top:1px solid var(--line);
+    transition:background 0.25s ease;
+  }
+  .service-row:last-child{border-bottom:1px solid var(--line);}
+  .service-row:hover{background:rgba(255,255,255,0.015);}
+
+  .service-index{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    color:var(--ink-faint);
+  }
+
+  .service-body h3{
+    font-size:21px;
+    color:var(--ink);
+    margin-bottom:10px;
+    font-weight:500;
+  }
+
+  .service-body p{
+    font-size:15px;
+    color:var(--ink-dim);
+    max-width:520px;
+  }
+
+  .service-thumb{
+    width:100%;
+    aspect-ratio:4/3;
+    overflow:hidden;
+    border:1px solid var(--line);
+  }
+  .service-thumb img{
+    width:100%; height:100%;
+    object-fit:cover;
+    filter:grayscale(0.25) contrast(1.05);
+    transition:transform 0.5s ease, filter 0.5s ease;
+  }
+  .service-row:hover .service-thumb img{
+    transform:scale(1.04);
+    filter:grayscale(0) contrast(1.05);
+  }
+
+  /* ================= FACILITY GALLERY ================= */
+
+  .facility{
+    background:var(--bg-raised);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(6, 1fr);
+    grid-template-rows:repeat(2, 260px);
+    gap:2px;
+  }
+
+  .gallery-item{
+    position:relative;
+    overflow:hidden;
+    background:var(--bg-raised-2);
+  }
+  .gallery-item img{
+    width:100%; height:100%;
+    object-fit:cover;
+    transition:transform 0.6s ease;
+  }
+  .gallery-item:hover img{transform:scale(1.06);}
+
+  .gallery-item.g1{grid-column:1 / 4; grid-row:1 / 3;}
+  .gallery-item.g2{grid-column:4 / 7; grid-row:1 / 2;}
+  .gallery-item.g3{grid-column:4 / 6; grid-row:2 / 3;}
+  .gallery-item.g4{grid-column:6 / 7; grid-row:2 / 3;}
+
+  .gallery-caption{
+    position:absolute;
+    left:0; right:0; bottom:0;
+    padding:16px 18px;
+    background:linear-gradient(to top, rgba(10,13,18,0.85), rgba(10,13,18,0));
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    color:rgba(233,236,242,0.85);
+    opacity:0;
+    transform:translateY(6px);
+    transition:opacity 0.3s ease, transform 0.3s ease;
+  }
+  .gallery-item:hover .gallery-caption{opacity:1; transform:translateY(0);}
+
+  /* ================= TRUST / QUOTE ================= */
+
+  .trust{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:0;
+    align-items:stretch;
+  }
+
+  .trust-media{
+    position:relative;
+    min-height:520px;
+    overflow:hidden;
+  }
+  .trust-media img{
+    width:100%; height:100%;
+    object-fit:cover;
+    position:absolute; inset:0;
+  }
+
+  .trust-content{
+    padding:80px 64px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    background:var(--bg-raised);
+  }
+
+  .trust-quote{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:clamp(22px, 2.4vw, 30px);
+    font-weight:500;
+    line-height:1.35;
+    color:var(--ink);
+    margin-bottom:28px;
+  }
+
+  .trust-attrib{
+    font-size:14px;
+    color:var(--ink-dim);
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .trust-attrib .bar{
+    width:22px; height:1px;
+    background:var(--teal);
+  }
+
+  .trust-stats{
+    margin-top:48px;
+    display:flex;
+    gap:40px;
+  }
+  .trust-stat b{
+    display:block;
+    font-family:'Space Grotesk', sans-serif;
+    font-size:24px;
+    color:var(--ink);
+  }
+  .trust-stat span{
+    font-size:12.5px;
+    color:var(--ink-faint);
+  }
+
+  /* ================= CONTACT ================= */
+
+  .contact{
+    background:var(--bg);
+  }
+
+  .contact-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:80px;
+  }
+
+  .contact h2{
+    font-size:clamp(28px, 3.2vw, 42px);
+    margin-bottom:20px;
+    max-width:460px;
+  }
+
+  .contact p{
+    color:var(--ink-dim);
+    font-size:15.5px;
+    max-width:420px;
+    margin-bottom:32px;
+  }
+
+  .contact-detail{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    margin-bottom:8px;
+  }
+  .contact-detail div{
+    display:flex;
+    justify-content:space-between;
+    padding:14px 0;
+    border-top:1px solid var(--line);
+    font-size:14.5px;
+  }
+  .contact-detail div:last-child{border-bottom:1px solid var(--line);}
+  .contact-detail span:first-child{color:var(--ink-faint);}
+  .contact-detail span:last-child{color:var(--ink);}
+
+  .form-field{
+    margin-bottom:20px;
+  }
+  .form-field label{
+    display:block;
+    font-size:12.5px;
+    color:var(--ink-faint);
+    margin-bottom:8px;
+    font-family:'IBM Plex Mono', monospace;
+  }
+  .form-field input,
+  .form-field textarea{
+    width:100%;
+    background:var(--bg-raised);
+    border:1px solid var(--line-strong);
+    color:var(--ink);
+    padding:13px 14px;
+    font-family:'IBM Plex Sans', sans-serif;
+    font-size:14.5px;
+    resize:vertical;
+    transition:border-color 0.2s ease;
+  }
+  .form-field input:focus,
+  .form-field textarea:focus{
+    outline:none;
+    border-color:var(--blue);
+  }
+
+  /* ================= FOOTER ================= */
+
+  footer{
+    border-top:1px solid var(--line);
+    padding:40px 0;
+  }
+
+  .footer-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:20px;
+  }
+
+  .footer-nav{
+    display:flex;
+    gap:28px;
+  }
+  .footer-nav a{
+    font-size:13.5px;
+    color:var(--ink-dim);
+    transition:color 0.2s ease;
+  }
+  .footer-nav a:hover{color:var(--ink);}
+
+  .footer-fine{
+    font-size:12.5px;
+    color:var(--ink-faint);
+  }
+
+  /* ================= FOCUS STATES ================= */
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible{
+    outline:2px solid var(--teal);
+    outline-offset:2px;
+  }
+
+  /* ================= RESPONSIVE ================= */
+
+  @media (max-width: 980px){
+    .hero{grid-template-columns:1fr; min-height:auto;}
+    .hero-media{height:52vh; order:-1;}
+    .hero-media::before{
+      background:linear-gradient(0deg, var(--bg) 0%, rgba(10,13,18,0.3) 60%, rgba(10,13,18,0) 100%);
+    }
+    .hero-text{padding:48px 24px 64px; max-width:none;}
+    .scroll-cue{display:none;}
+
+    .readout-row{grid-template-columns:repeat(2, 1fr);}
+    .readout-item:nth-child(3){border-left:none;}
+    .readout-item:nth-child(3),
+    .readout-item:nth-child(4){border-top:1px solid var(--line);}
+
+    .section-head{grid-template-columns:1fr;}
+    .section-head .desc{justify-self:start; text-align:left;}
+
+    .service-row{grid-template-columns:1fr; gap:16px;}
+    .service-thumb{max-width:220px;}
+
+    .gallery-grid{
+      grid-template-columns:1fr 1fr;
+      grid-template-rows:repeat(3, 200px);
+    }
+    .gallery-item.g1{grid-column:1/3; grid-row:1/2;}
+    .gallery-item.g2{grid-column:1/2; grid-row:2/3;}
+    .gallery-item.g3{grid-column:2/3; grid-row:2/3;}
+    .gallery-item.g4{grid-column:1/3; grid-row:3/4;}
+
+    .trust{grid-template-columns:1fr;}
+    .trust-media{min-height:320px;}
+    .trust-content{padding:56px 28px;}
+
+    .contact-grid{grid-template-columns:1fr; gap:48px;}
+  }
+
+  @media (max-width: 720px){
+    header{padding:18px 20px;}
+    .wrap{padding:0 20px;}
+    nav{
+      position:fixed;
+      top:0; right:0;
+      height:100vh;
+      width:78%;
+      max-width:320px;
+      background:var(--bg-raised);
+      flex-direction:column;
+      align-items:flex-start;
+      justify-content:center;
+      gap:26px;
+      padding:40px;
+      transform:translateX(100%);
+      transition:transform 0.35s ease;
+      border-left:1px solid var(--line);
+    }
+    nav.open{transform:translateX(0);}
+    .nav-toggle{display:flex;}
+    .nav-cta{margin-top:10px;}
+
+    .readout-row{grid-template-columns:1fr;}
+    .readout-item{border-left:none !important; border-top:1px solid var(--line);}
+    .readout-item:first-child{border-top:none;}
+
+    .trust-stats{flex-wrap:wrap; gap:24px;}
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <a href="#top" class="logo"><span class="dot"></span>My IT Center</a>
+  <nav id="siteNav">
+    <a href="#services">Services</a>
+    <a href="#facility">Facility</a>
+    <a href="#trust">About</a>
+    <a href="#contact" class="nav-cta">Talk to an engineer</a>
+  </nav>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="hero-text">
+      <div class="hero-eyebrow mono">Managed infrastructure &amp; network support</div>
+      <h1>Your network doesn't get to have a bad day.</h1>
+      <p>We rack the servers, run the cable, and watch the dashboards at 3am — so your team gets to just use the internet and never think about how it works.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">Talk to an engineer</a>
+        <a href="#services" class="btn btn-ghost">See what we run</a>
+      </div>
+    </div>
+    <div class="hero-media">
+      <!-- Reference image: aisle-wide.jpg (server room aisle) -->
+      <img src="2.jpg" alt="Server room aisle at My IT Center">
+      <div class="hero-tag mono">RACK ROW 04 — LIVE</div>
+    </div>
+    <div class="scroll-cue mono"><span class="line"></span>SCROLL</div>
+  </section>
+
+  <!-- ================= READOUT STRIP ================= -->
+  <div class="readout">
+    <div class="wrap">
+      <div class="readout-row">
+        <div class="readout-item">
+          <div class="readout-value">99.98<span>%</span></div>
+          <div class="readout-label">Uptime, trailing 12 months</div>
+        </div>
+        <div class="readout-item">
+          <div class="readout-value">14<span>min avg</span></div>
+          <div class="readout-label">Time to first response</div>
+        </div>
+        <div class="readout-item">
+          <div class="readout-value">24<span>/7</span></div>
+          <div class="readout-label">Monitored, not just billed</div>
+        </div>
+        <div class="readout-item">
+          <div class="readout-value">4<span>hrs</span></div>
+          <div class="readout-label">On-site if remote isn't enough</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SERVICES ================= -->
+  <section class="services" id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>What we actually do, day to day</h2>
+        <p class="desc">No packages named after gemstones. Four things, done properly, for businesses who'd rather not staff a full IT department.</p>
+      </div>
+
+      <div class="service-row">
+        <div class="service-index mono">01</div>
+        <div class="service-body">
+          <h3>Managed servers &amp; storage</h3>
+          <p>Racking, provisioning, patching, and backup verification for your physical and virtual infrastructure — with someone who checks the backups actually restore.</p>
+        </div>
+        <div class="service-thumb">
+          <!-- Reference image: server-unit.jpg (close-up server chassis) -->
+          <img src="1.jpg" alt="Server chassis detail">
+        </div>
+      </div>
+
+      <div class="service-row">
+        <div class="service-index mono">02</div>
+        <div class="service-body">
+          <h3>Network &amp; structured cabling</h3>
+          <p>Switching, fiber, and copper runs designed and installed so the rack still makes sense to whoever opens it in three years — including us.</p>
+        </div>
+        <div class="service-thumb">
+          <!-- Reference image: fiber-patch.jpg (fiber patch panel) -->
+          <img src="6.jpg" alt="Fiber patch panel">
+        </div>
+      </div>
+
+      <div class="service-row">
+        <div class="service-index mono">03</div>
+        <div class="service-body">
+          <h3>Monitoring &amp; incident response</h3>
+          <p>Alerting tuned to actually matter, and a team watching it — not a dashboard nobody logs into until something's already down.</p>
+        </div>
+        <div class="service-thumb">
+          <!-- Reference image: cables-teal.jpg (patch cables into switch) -->
+          <img src="4.jpg" alt="Network switch cabling">
+        </div>
+      </div>
+
+      <div class="service-row">
+        <div class="service-index mono">04</div>
+        <div class="service-body">
+          <h3>On-site &amp; remote support</h3>
+          <p>A helpdesk that answers, and a technician who drives out when the problem is a cable, not a config file.</p>
+        </div>
+        <div class="service-thumb">
+          <!-- Reference image: racks-diagonal.jpg (racks in a row) -->
+          <img src="3.jpg" alt="Rack row in the data hall">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FACILITY GALLERY ================= -->
+  <section class="facility" id="facility">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Inside the room you never have to think about</h2>
+        <p class="desc">Every cable is labeled at both ends. Every rack is documented. We built it this way so you'd never need to ask.</p>
+      </div>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item g1">
+        <!-- Reference image: racks-diagonal.jpg -->
+        <img src="3.jpg" alt="Rows of server racks">
+        <div class="gallery-caption mono">DATA HALL — ROW 3, NORTH AISLE</div>
+      </div>
+      <div class="gallery-item g2">
+        <!-- Reference image: aisle-wide.jpg -->
+        <img src="2.jpg" alt="Wide view of server aisle">
+        <div class="gallery-caption mono">HOT AISLE — CONTAINMENT ACTIVE</div>
+      </div>
+      <div class="gallery-item g3">
+        <!-- Reference image: server-unit.jpg -->
+        <img src="1.jpg" alt="Locked server unit">
+        <div class="gallery-caption mono">UNIT ACCESS — KEYED &amp; LOGGED</div>
+      </div>
+      <div class="gallery-item g4">
+        <!-- Reference image: cables-teal.jpg -->
+        <img src="4.jpg" alt="Patch cable detail">
+        <div class="gallery-caption mono">PATCH BAY B</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TRUST / QUOTE ================= -->
+  <section class="trust" id="trust">
+    <div class="trust-media">
+      <!-- Reference image: engineer-hallway.jpg -->
+      <img src="5.jpg" alt="IT engineer reviewing systems on a tablet">
+    </div>
+    <div class="trust-content">
+      <p class="trust-quote">"They took over our infrastructure in a weekend and our helpdesk tickets were down by half before the end of the quarter."</p>
+      <div class="trust-attrib"><span class="bar"></span>Operations Manager, regional logistics client</div>
+      <div class="trust-stats">
+        <div class="trust-stat">
+          <b>60+</b>
+          <span>Businesses supported</span>
+        </div>
+        <div class="trust-stat">
+          <b>11</b>
+          <span>Years running infrastructure</span>
+        </div>
+        <div class="trust-stat">
+          <b>0</b>
+          <span>Contracts that lock you in</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div>
+          <h2>Ready when your rack isn't.</h2>
+          <p>Tell us what's running and what's breaking. We'll reply from a person, not a ticket system, usually within the day.</p>
+          <div class="contact-detail">
+            <div><span>Phone</span><span>+92 42 3000 1122</span></div>
+            <div><span>Email</span><span>hello@myitcenter.com</span></div>
+            <div><span>Office</span><span>Lahore, Punjab, PK</span></div>
+            <div><span>Support desk</span><span>24/7, every day</span></div>
+          </div>
+        </div>
+        <form onsubmit="event.preventDefault(); this.reset(); document.getElementById('formNote').style.opacity=1;">
+          <div class="form-field">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" required>
+          </div>
+          <div class="form-field">
+            <label for="email">Work email</label>
+            <input type="email" id="email" name="email" required>
+          </div>
+          <div class="form-field">
+            <label for="message">What's going on?</label>
+            <textarea id="message" name="message" rows="4" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Send message</button>
+          <p id="formNote" class="footer-fine" style="margin-top:14px; opacity:0; transition:opacity .3s ease;">Sent — we'll get back to you shortly.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <a href="#top" class="logo" style="font-size:15.5px;"><span class="dot"></span>My IT Center</a>
+    <nav class="footer-nav">
+      <a href="#services">Services</a>
+      <a href="#facility">Facility</a>
+      <a href="#trust">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="footer-fine">© 2026 My IT Center. Built to stay boring.</div>
+  </div>
+</footer>
+
+<script>
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  const navToggle = document.getElementById('navToggle');
+  const nav = document.getElementById('siteNav');
+  navToggle.addEventListener('click', () => nav.classList.toggle('open'));
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+</script>
+
+</body>
+</html>
